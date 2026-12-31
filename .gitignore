@@ -1,0 +1,19 @@
+# 原始照片（未压缩，319MB）——页面只用 photos_web/
+photos/
+
+# 无损音乐，页面只引用 music/100.mp3
+*.flac
+
+# 构建脚本与中间产物
+tools/
+photos_manifest.json
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 本地部署说明，不上传
+部署到GitHub.md

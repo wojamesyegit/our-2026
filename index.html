@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1E2440">
+<meta name="format-detection" content="telephone=no">
+<title>我们的 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- 顶部阅读进度 -->
+<div class="progress"><i id="progressBar"></i></div>
+
+<!-- 章节导航圆点 -->
+<nav class="dots" id="dots" aria-label="章节导航"></nav>
+
+<!-- 背景音乐开关（配置了 bgm 才显示） -->
+<button id="bgmBtn" class="bgm-btn" hidden aria-label="背景音乐">
+  <span class="bgm-icon">♪</span>
+</button>
+<audio id="bgm" loop preload="none"></audio>
+<!-- 事件卡配歌（content.js 里事件的 audio 字段） -->
+<audio id="evAudio" preload="none"></audio>
+
+<!-- 入口：点亮日历上「一切开始的那一天」（content.js 的 lock.code = 0417 → 4 月 17 日；留空或格式不对则不显示） -->
+<div class="lock" id="lock" hidden>
+  <div class="lock-inner">
+    <p class="lock-eyebrow" id="lockTitle"></p>
+    <p class="lock-line" id="lockLine"></p>
+
+    <div class="lock-stage">
+      <div class="cal" id="lockCal">
+        <p class="cal-month" id="calMonth"></p>
+        <p class="cal-week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></p>
+        <div class="cal-grid" id="calGrid" role="group" aria-label="日历"></div>
+      </div>
+      <div class="lock-ok" id="lockOk" hidden>
+        <p class="lock-date" id="lockDate"></p>
+        <p class="lock-note" id="lockNote"></p>
+      </div>
+    </div>
+
+    <p class="lock-hint" id="lockHint" hidden></p>
+    <p class="lock-msg" id="lockMsg" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<main class="wrap" id="app">
+
+  <!-- ============ 封面 ============ -->
+  <header class="cover" id="cover" data-nav="封面">
+    <div class="stars" id="stars"></div>
+    <div class="cover-inner">
+      <p class="cover-year">2026</p>
+      <h1 class="cover-title" id="coverTitle"></h1>
+      <div class="cover-line"></div>
+      <p class="cover-sub" id="coverSub"></p>
+      <p class="cover-quote" id="coverQuote"></p>
+      <button class="cover-btn" id="coverBtn"></button>
+      <p class="cover-range" id="coverRange"></p>
+    </div>
+    <div class="cover-hint">↓ 轻轻下滑 ↓</div>
+  </header>
+
+  <!-- ============ 序章：在一起的日子 + 年度时间轴 ============ -->
+  <section class="chapter" id="ch0" data-nav="序章">
+    <div class="ch-head reveal">
+      <p class="ch-no">PROLOGUE</p>
+      <h2 class="ch-title">这一年</h2>
+      <div class="ch-orn">✦</div>
+    </div>
+
+    <div class="counter reveal" id="counter"></div>
+    <div class="stats reveal" id="stats"></div>
+
+    <h3 class="sub-title reveal"><span>年度时间轴</span></h3>
+    <p class="tl-tip reveal">点一下标题，可以直接跳到那一天</p>
+    <div class="tl-mini" id="tlMini"></div>
+  </section>
+
+  <div class="breath"><span>✦</span></div>
+
+  <!-- ============ 01 一些特殊日子 ============ -->
+  <section class="chapter" id="ch1" data-nav="一些特殊日子">
+    <div class="ch-head reveal">
+      <p class="ch-no">CHAPTER 01</p>
+      <h2 class="ch-title">一些特殊日子</h2>
+      <div class="ch-orn">✦</div>
+      <p class="ch-quote" id="quote1"></p>
+    </div>
+    <div class="events" id="special"></div>
+  </section>
+
+  <div class="breath"><span>✦</span></div>
+
+  <!-- ============ 02 艺术细菌 ============ -->
+  <section class="chapter" id="ch2" data-nav="艺术细菌">
+    <div class="ch-head reveal">
+      <p class="ch-no">CHAPTER 02</p>
+      <h2 class="ch-title">艺术细菌</h2>
+      <p class="ch-sub">音乐会 · 音乐节 · 看展</p>
+      <div class="ch-orn">✦</div>
+      <p class="ch-quote" id="quote2"></p>
+    </div>
+    <div class="events" id="art"></div>
+  </section>
+
+  <div class="breath"><span>✦</span></div>
+
+  <!-- ============ 03 逃离北京 ============ -->
+  <section class="chapter" id="ch3" data-nav="逃离北京">
+    <div class="ch-head reveal">
+      <p class="ch-no">CHAPTER 03</p>
+      <h2 class="ch-title">逃离北京</h2>
+      <div class="ch-orn">✦</div>
+      <p class="ch-quote" id="quote3"></p>
+    </div>
+    <div class="events" id="trips"></div>
+  </section>
+
+  <div class="breath"><span>✦</span></div>
+
+  <!-- ============ 04 幸福日常 ============ -->
+  <section class="chapter" id="ch4" data-nav="幸福日常">
+    <div class="ch-head reveal">
+      <p class="ch-no">CHAPTER 04</p>
+      <h2 class="ch-title">幸福日常</h2>
+      <div class="ch-orn">✦</div>
+      <p class="ch-quote" id="quote4"></p>
+    </div>
+    <div class="daily" id="daily"></div>
+  </section>
+
+  <div class="breath"><span>✦</span></div>
+
+  <!-- ============ 05 照片墙 ============ -->
+  <section class="chapter" id="ch5" data-nav="照片墙">
+    <div class="ch-head reveal">
+      <p class="ch-no">CHAPTER 05</p>
+      <h2 class="ch-title">照片墙</h2>
+      <div class="ch-orn">✦</div>
+      <p class="ch-quote" id="quote5"></p>
+    </div>
+
+    <div class="tags reveal" id="tags"></div>
+    <div class="wall" id="wall"></div>
+
+    <h3 class="sub-title reveal"><span>从第一张，到最近一张</span></h3>
+    <div class="compare" id="compare"></div>
+    <p class="compare-note reveal" id="compareNote" hidden></p>
+  </section>
+
+  <div class="breath"><span>✦</span></div>
+
+  <!-- ============ 06 写给你的信 ============ -->
+  <section class="chapter" id="ch6" data-nav="写给你的信">
+    <div class="ch-head reveal">
+      <p class="ch-no">CHAPTER 06</p>
+      <h2 class="ch-title">写给你的信</h2>
+      <div class="ch-orn">✦</div>
+      <p class="ch-quote" id="quote6"></p>
+    </div>
+
+    <!-- 信封：拆开之前不露出任何正文 -->
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="拆开信封">
+      <div class="env-flap"></div>
+      <div class="env-body">
+        <p class="env-to" id="envTo"></p>
+        <p class="env-from" id="envFrom"></p>
+      </div>
+      <button class="env-seal" id="envSeal" type="button" aria-label="拆开"></button>
+    </div>
+    <p class="env-tip" id="envTip"></p>
+
+    <div class="letter" id="letter" hidden>
+      <div class="letter-body" id="letterBody"></div>
+      <p class="letter-sign" id="letterSign"></p>
+      <p class="letter-ps" id="letterPs" hidden></p>
+      <button class="letter-skip" id="letterSkip">跳过动画</button>
+    </div>
+    <button class="letter-close" id="letterClose" type="button" hidden></button>
+  </section>
+
+  <div class="breath"><span>✦</span></div>
+
+  <!-- ============ 07 我们的 2027 ============ -->
+  <section class="chapter" id="ch7" data-nav="我们的 2027">
+    <div class="ch-head reveal">
+      <p class="ch-no">CHAPTER 07</p>
+      <h2 class="ch-title">我们的 2027</h2>
+      <div class="ch-orn">✦</div>
+      <p class="ch-quote" id="quote7"></p>
+    </div>
+
+    <ul class="wishes" id="wishes"></ul>
+    <p class="wish-tip reveal">轻点打勾，做到了就回来划掉它</p>
+    <button class="wish-save reveal" id="wishSave" type="button">保存愿望单</button>
+  </section>
+
+  <!-- ============ 结尾 ============ -->
+  <footer class="ending" id="ending" data-nav="结尾">
+    <div class="stars" id="starsEnd"></div>
+    <div class="ending-inner">
+      <button class="egg-star" id="eggStar" aria-label="彩蛋">✦</button>
+      <h2 class="ending-title reveal" id="endingTitle"></h2>
+      <p class="ending-sub reveal" id="endingSub"></p>
+      <p class="egg-text" id="eggText"></p>
+      <button class="again-btn" id="againBtn">再看一遍 ↑</button>
+      <p class="ending-hint" id="endingHint"></p>
+      <p class="ending-foot" id="endingFoot">2026 · 雪雪 &amp; 睿</p>
+    </div>
+    <div class="acc-toast" id="accToast"></div>
+  </footer>
+
+</main>
+
+<!-- 照片大图 -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" aria-label="关闭">×</button>
+  <button class="lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+  <figure class="lb-figure">
+    <div class="lb-imgwrap" id="lbImgWrap"></div>
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb-next" id="lbNext" aria-label="下一张">›</button>
+</div>
+
+<!-- 愿望单（生成图片 + 文字，方便转发） -->
+<div class="wishcard" id="wishCard" hidden>
+  <div class="wc-sheet">
+    <button class="wc-close" id="wcClose" aria-label="关闭">×</button>
+    <p class="wc-tip">长按图片可以保存或转发</p>
+    <img class="wc-img" id="wcImg" alt="愿望单">
+    <div class="wc-actions">
+      <button class="wc-btn" id="wcCopy" type="button">复制文字</button>
+      <button class="wc-btn ghost" id="wcDone" type="button">好了</button>
+    </div>
+    <textarea class="wc-text" id="wcText" readonly hidden></textarea>
+  </div>
+</div>
+
+<!-- 隐藏彩蛋：事故档案 -->
+<div class="accident" id="accident" hidden>
+  <div class="acc-sheet">
+    <button class="acc-close" id="accClose" aria-label="关闭">×</button>
+    <p class="acc-no" id="accNo"></p>
+    <h2 class="acc-title" id="accTitle"></h2>
+    <p class="acc-sub" id="accSub"></p>
+    <div class="acc-cases" id="accCases"></div>
+    <div class="acc-promise" id="accPromise"></div>
+    <div class="acc-stamp-area">
+      <div class="acc-stamp" id="accStamp"></div>
+      <button class="acc-stamp-btn" id="accStampBtn"></button>
+    </div>
+    <p class="acc-closing" id="accClosing"></p>
+  </div>
+</div>
+
+<!-- 配歌悬浮球：歌开始后常驻右下角，点一下暂停 / 继续 -->
+<button class="song-ball" id="songBall" type="button" hidden aria-label="暂停播放">
+  <span class="sb-icon" aria-hidden="true"></span>
+  <span class="sb-text" id="songBallText"></span>
+  <span class="sb-bar" aria-hidden="true"><i id="songBallBar"></i></span>
+</button>
+
+<!-- 彩蛋烟花 -->
+<canvas id="fireworks"></canvas>
+
+<!-- 双击爱心容器 -->
+<div id="hearts"></div>
+
+<script src="content.js"></script>
+<script src="audio.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
