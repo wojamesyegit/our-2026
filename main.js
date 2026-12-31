@@ -63,7 +63,12 @@
 
   /* 图片加载失败时降级成占位框 */
   function bindImages(root) {
-    (root || document).querySelectorAll('img[data-src]').forEach(function (el) {
+    var els = (root || document).querySelectorAll('img[data-src]');
+    if (!els.length) return;
+
+    function attach(el) {
+      if (el.getAttribute('data-loaded')) return;
+      el.setAttribute('data-loaded', '1');
       var failed = false;
       function fail() {
         if (failed) return;
@@ -74,7 +79,24 @@
       }
       el.addEventListener('error', fail);
       el.src = el.getAttribute('data-src');
-    });
+    }
+
+    // 不支持 IntersectionObserver 的旧浏览器：直接全部加载
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(attach);
+      return;
+    }
+
+    // 真懒加载：只有滚动到附近才发起请求，避免一次性并发 200+ 张图把带宽挤爆
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        attach(en.target);
+      });
+    }, { rootMargin: '600px 0px' });   // 提前 600px 开始加载，滚动时不至于看到白块
+
+    els.forEach(function (el) { io.observe(el); });
   }
 
   /* ---------- 渲染 ---------- */
@@ -617,16 +639,18 @@
 
   function wishText() {
     var D = wishData(), out = [];
+    // 两人并列出现时，我的名字写成 meta.myNamePair（睿睿），和她对称
+    var pair = M.myNamePair || M.myName || '睿睿', her = M.gfName || '雪雪';
     out.push('我们的 2027 · 愿望清单');
     out.push('');
-    out.push('【睿写下的】');
+    out.push('【' + pair + '写下的】');
     D.fixed.forEach(function (w) { out.push((w.done ? '☑ ' : '☐ ') + w.text); });
     out.push('');
-    out.push('【雪雪写下的】');
+    out.push('【' + her + '写下的】');
     if (D.mine.length) D.mine.forEach(function (w) { out.push((w.done ? '☑ ' : '☐ ') + w.text); });
     else out.push('（还没写）');
     out.push('');
-    out.push('—— 2026 · ' + (M.gfName || '') + ' & ' + (M.myName || ''));
+    out.push('—— 2026 · ' + her + ' & ' + pair);
     return out.join('\n');
   }
 
@@ -654,9 +678,10 @@
     }
 
     var blocks = [];
-    blocks.push({ type: 'title', text: '睿写下的' });
+    var pair = M.myNamePair || M.myName || '睿睿', her = M.gfName || '雪雪';
+    blocks.push({ type: 'title', text: pair + '写下的' });
     D.fixed.forEach(function (w) { blocks.push({ type: 'item', lines: wrap(w.text), done: w.done, icon: w.icon }); });
-    blocks.push({ type: 'title', text: '雪雪写下的' });
+    blocks.push({ type: 'title', text: her + '写下的' });
     if (D.mine.length) D.mine.forEach(function (w) { blocks.push({ type: 'item', lines: wrap(w.text), done: w.done, icon: '✍️' }); });
     else blocks.push({ type: 'empty', text: '（还没写）' });
 
@@ -749,7 +774,7 @@
     g.textAlign = 'right';
     g.fillStyle = '#8A6A5A';
     g.font = '26px ' + serif;
-    g.fillText('2026 · ' + (M.gfName || '') + ' & ' + (M.myName || ''), W - pad, H - 92);
+    g.fillText('2026 · ' + her + ' & ' + pair, W - pad, H - 92);
     g.fillStyle = '#D9B88F';
     g.font = '20px ' + sans;
     g.fillText('还有好多想要一起做的事', W - pad, H - 52);
@@ -804,7 +829,7 @@
     $('endingSub').innerHTML = ph(E.sub);
     $('eggText').innerHTML = ph(E.egg);
     document.querySelector('.ending-foot').innerHTML =
-      '2026 · ' + ph(M.gfName) + ' &amp; ' + ph(M.myName);
+      '2026 · ' + ph(M.gfName) + ' &amp; ' + ph(M.myNamePair || M.myName);
   }
 
   /* ---------- 星空 ---------- */

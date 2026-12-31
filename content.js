@@ -17,12 +17,15 @@
    9. 封面天数：**相遇从 meta.meetDate（04.17）算，在一起从 meta.startDate（05.13）算**，
       两个数各自累计（都按「过了多少天」算，所以 08.21 是第 100 天、11.29 是第 200 天）。
       留空 meetDate 就只显示在一起的天数。
+  10. 名字：两人**并列出现**时，我写成 meta.myNamePair（睿睿），和你对称；
+      单独出现时用 meta.myName（睿）。页脚、愿望单、信封这些并列的地方都走 myNamePair。
    ========================================================= */
 
 window.CONTENT = {
   "meta": {
     "gfName": "雪雪",
     "myName": "睿",
+    "myNamePair": "睿睿",
     "startDate": "2026-05-13",
     "meetDate": "2026-04-17",
     "years": "1",
@@ -41,7 +44,7 @@ window.CONTENT = {
   },
   "cover": {
     "title": "我们的 2026",
-    "sub": "雪雪 & 睿 · 第 1 年",
+    "sub": "雪雪 & 睿睿 · 第 1 年",
     "quote": "这一年最好的一件事，是遇见了你。",
     "dateRange": "2026.04.17 — 2026.12.31",
     "button": "开启回忆"
@@ -220,7 +223,7 @@ window.CONTENT = {
       "title": "第一次见面",
       "desc": "真是个美好的春日",
       "photos": [
-        "photos_web/p20260417_01.jpg"
+        "photos_web/p20260417_01.webp"
       ],
       "big": false
     },
@@ -230,9 +233,9 @@ window.CONTENT = {
       "title": "第一次约会 · 第一次给你拍照",
       "desc": "咋拍咋好看",
       "photos": [
-        "photos_web/p20260418_02.jpg",
-        "photos_web/p20260418_03.jpg",
-        "photos_web/p20260418_04.jpg"
+        "photos_web/p20260418_02.webp",
+        "photos_web/p20260418_03.webp",
+        "photos_web/p20260418_04.webp"
       ],
       "big": false
     },
@@ -243,7 +246,7 @@ window.CONTENT = {
       "desc": "蓝色港湾，正缘！",
       "photos": [
         {
-          "src": "photos_web/p20260418_01.jpg",
+          "src": "photos_web/p20260418_01.webp",
           "video": "photos_web/p20260418_01.mp4"
         }
       ],
@@ -255,9 +258,9 @@ window.CONTENT = {
       "title": "第一次牵手",
       "desc": "不敢相信，这是真的",
       "photos": [
-        "photos_web/p20260513_01.jpg",
-        "photos_web/p20260513_02.jpg",
-        "photos_web/p20260513_03.jpg"
+        "photos_web/p20260513_01.webp",
+        "photos_web/p20260513_02.webp",
+        "photos_web/p20260513_03.webp"
       ],
       "big": true
     },
@@ -267,10 +270,10 @@ window.CONTENT = {
       "title": "第一次合影",
       "desc": "也是迟来的第一束花",
       "photos": [
-        "photos_web/p20260517_01.jpg",
-        "photos_web/p20260517_02.jpg",
+        "photos_web/p20260517_01.webp",
+        "photos_web/p20260517_02.webp",
         {
-          "src": "photos_web/p20260517_03.jpg",
+          "src": "photos_web/p20260517_03.webp",
           "video": "photos_web/p20260517_03.mp4"
         }
       ],
@@ -283,14 +286,14 @@ window.CONTENT = {
       "desc": "我爱你",
       "photos": [
         {
-          "src": "photos_web/p20260520_01.jpg",
+          "src": "photos_web/p20260520_01.webp",
           "video": "photos_web/p20260520_01.mp4"
         },
         {
-          "src": "photos_web/p20260520_02.jpg",
+          "src": "photos_web/p20260520_02.webp",
           "video": "photos_web/p20260520_02.mp4"
         },
-        "photos_web/p20260520_03.jpg"
+        "photos_web/p20260520_03.webp"
       ],
       "big": false
     },
@@ -300,7 +303,7 @@ window.CONTENT = {
       "title": "毕业典礼",
       "desc": "你在身边，胸有成竹",
       "photos": [
-        "photos_web/p20260703_01.jpg"
+        "photos_web/p20260703_01.webp"
       ],
       "big": false
     },
@@ -311,11 +314,11 @@ window.CONTENT = {
       "desc": "我想要陪在你的周围",
       "photos": [
         {
-          "src": "photos_web/p20260815_01.jpg",
+          "src": "photos_web/p20260815_01.webp",
           "video": "photos_web/p20260815_01.mp4"
         },
-        "photos_web/p20260815_02.jpg",
-        "photos_web/p20260815_03.jpg"
+        "photos_web/p20260815_02.webp",
+        "photos_web/p20260815_03.webp"
       ],
       "big": false
     },
@@ -328,8 +331,8 @@ window.CONTENT = {
       "audioTitle": "TizzyT《100》",
       "lyric": "我想要陪在你的周围，跟你爱到100岁",
       "photos": [
-        "photos_web/p20260821_01.jpg",
-        "photos_web/p20260821_02.jpg"
+        "photos_web/p20260821_01.webp",
+        "photos_web/p20260821_02.webp"
       ],
       "big": false
     },
@@ -340,14 +343,14 @@ window.CONTENT = {
       "desc": "生日快乐，我的女孩",
       "photos": [
         {
-          "src": "photos_web/p20261114_01.jpg",
+          "src": "photos_web/p20261114_01.webp",
           "video": "photos_web/p20261114_01.mp4"
         },
-        "photos_web/p20261114_02.jpg",
-        "photos_web/p20261114_03.jpg",
-        "photos_web/p20261114_04.jpg",
-        "photos_web/p20261114_05.jpg",
-        "photos_web/p20261114_06.jpg"
+        "photos_web/p20261114_02.webp",
+        "photos_web/p20261114_03.webp",
+        "photos_web/p20261114_04.webp",
+        "photos_web/p20261114_05.webp",
+        "photos_web/p20261114_06.webp"
       ],
       "big": true
     },
@@ -358,10 +361,10 @@ window.CONTENT = {
       "desc": "从此有帽子戴了",
       "photos": [
         {
-          "src": "photos_web/p20261129_01.jpg",
+          "src": "photos_web/p20261129_01.webp",
           "video": "photos_web/p20261129_01.mp4"
         },
-        "photos_web/p20261129_02.jpg"
+        "photos_web/p20261129_02.webp"
       ],
       "big": false
     },
@@ -371,9 +374,9 @@ window.CONTENT = {
       "title": "定亲饭",
       "desc": "两家人，一张桌，我们",
       "photos": [
-        "photos_web/p20261220_01.jpg",
-        "photos_web/p20261220_02.jpg",
-        "photos_web/p20261220_03.jpg"
+        "photos_web/p20261220_01.webp",
+        "photos_web/p20261220_02.webp",
+        "photos_web/p20261220_03.webp"
       ],
       "big": true
     }
@@ -385,8 +388,8 @@ window.CONTENT = {
       "title": "蔡依林",
       "desc": "雪雪的妆造很哇塞",
       "photos": [
-        "photos_web/p20260612_01.jpg",
-        "photos_web/p20260612_02.jpg"
+        "photos_web/p20260612_01.webp",
+        "photos_web/p20260612_02.webp"
       ],
       "big": false
     },
@@ -396,7 +399,7 @@ window.CONTENT = {
       "title": "马克西姆",
       "desc": "不明觉厉",
       "photos": [
-        "photos_web/p20260613_01.jpg"
+        "photos_web/p20260613_01.webp"
       ],
       "big": false
     },
@@ -407,11 +410,11 @@ window.CONTENT = {
       "desc": "小问题~",
       "photos": [
         {
-          "src": "photos_web/p20260801_01.jpg",
+          "src": "photos_web/p20260801_01.webp",
           "video": "photos_web/p20260801_01.mp4"
         },
         {
-          "src": "photos_web/p20260801_02.jpg",
+          "src": "photos_web/p20260801_02.webp",
           "video": "photos_web/p20260801_02.mp4"
         }
       ],
@@ -424,10 +427,10 @@ window.CONTENT = {
       "desc": "假装看得懂",
       "photos": [
         {
-          "src": "photos_web/p20260801_03.jpg",
+          "src": "photos_web/p20260801_03.webp",
           "video": "photos_web/p20260801_03.mp4"
         },
-        "photos_web/p20260801_04.jpg"
+        "photos_web/p20260801_04.webp"
       ],
       "big": false
     },
@@ -438,14 +441,14 @@ window.CONTENT = {
       "desc": "可是雪~",
       "photos": [
         {
-          "src": "photos_web/p20261001_01.jpg",
+          "src": "photos_web/p20261001_01.webp",
           "video": "photos_web/p20261001_01.mp4"
         },
         {
-          "src": "photos_web/p20261001_02.jpg",
+          "src": "photos_web/p20261001_02.webp",
           "video": "photos_web/p20261001_02.mp4"
         },
-        "photos_web/p20261001_03.jpg"
+        "photos_web/p20261001_03.webp"
       ],
       "big": false
     }
@@ -457,9 +460,9 @@ window.CONTENT = {
       "title": "北野",
       "desc": "自驾区真不戳",
       "photos": [
-        "photos_web/p20260525_01.jpg",
-        "photos_web/p20260525_02.jpg",
-        "photos_web/p20260525_03.jpg"
+        "photos_web/p20260525_01.webp",
+        "photos_web/p20260525_02.webp",
+        "photos_web/p20260525_03.webp"
       ],
       "big": false
     },
@@ -470,19 +473,19 @@ window.CONTENT = {
       "desc": "古城、铁花、温泉、雄关",
       "photos": [
         {
-          "src": "photos_web/p20260814_01.jpg",
+          "src": "photos_web/p20260814_01.webp",
           "video": "photos_web/p20260814_01.mp4"
         },
         {
-          "src": "photos_web/p20260814_02.jpg",
+          "src": "photos_web/p20260814_02.webp",
           "video": "photos_web/p20260814_02.mp4"
         },
         {
-          "src": "photos_web/p20260814_03.jpg",
+          "src": "photos_web/p20260814_03.webp",
           "video": "photos_web/p20260814_03.mp4"
         },
         {
-          "src": "photos_web/p20260814_04.jpg",
+          "src": "photos_web/p20260814_04.webp",
           "video": "photos_web/p20260814_04.mp4"
         }
       ],
@@ -495,14 +498,14 @@ window.CONTENT = {
       "desc": "可惜没咋拍照",
       "photos": [
         {
-          "src": "photos_web/p20260913_01.jpg",
+          "src": "photos_web/p20260913_01.webp",
           "video": "photos_web/p20260913_01.mp4"
         },
         {
-          "src": "photos_web/p20260913_02.jpg",
+          "src": "photos_web/p20260913_02.webp",
           "video": "photos_web/p20260913_02.mp4"
         },
-        "photos_web/p20260913_03.jpg"
+        "photos_web/p20260913_03.webp"
       ],
       "big": false
     },
@@ -513,7 +516,7 @@ window.CONTENT = {
       "desc": "有点远，但值得",
       "photos": [
         {
-          "src": "photos_web/p20260919_01.jpg",
+          "src": "photos_web/p20260919_01.webp",
           "video": "photos_web/p20260919_01.mp4"
         }
       ],
@@ -525,10 +528,10 @@ window.CONTENT = {
       "title": "常州 + 芜湖",
       "desc": "旅游+探亲，啥都不耽误",
       "photos": [
-        "photos_web/p20261001_04.jpg",
-        "photos_web/p20261001_05.jpg",
-        "photos_web/p20261001_06.jpg",
-        "photos_web/p20261001_07.jpg"
+        "photos_web/p20261001_04.webp",
+        "photos_web/p20261001_05.webp",
+        "photos_web/p20261001_06.webp",
+        "photos_web/p20261001_07.webp"
       ],
       "big": false
     },
@@ -538,9 +541,9 @@ window.CONTENT = {
       "title": "廊坊 · 朋友的婚礼",
       "desc": "打入内部，认真学习",
       "photos": [
-        "photos_web/p20261011_01.jpg",
-        "photos_web/p20261011_02.jpg",
-        "photos_web/p20261011_03.jpg"
+        "photos_web/p20261011_01.webp",
+        "photos_web/p20261011_02.webp",
+        "photos_web/p20261011_03.webp"
       ],
       "big": false
     },
@@ -550,10 +553,10 @@ window.CONTENT = {
       "title": "环球影城 + 城市图书馆",
       "desc": "劳逸结合",
       "photos": [
-        "photos_web/p20261024_01.jpg",
-        "photos_web/p20261024_02.jpg",
+        "photos_web/p20261024_01.webp",
+        "photos_web/p20261024_02.webp",
         {
-          "src": "photos_web/p20261024_03.jpg",
+          "src": "photos_web/p20261024_03.webp",
           "video": "photos_web/p20261024_03.mp4"
         }
       ],
@@ -566,11 +569,11 @@ window.CONTENT = {
       "desc": "冷，并快乐着。",
       "photos": [
         {
-          "src": "photos_web/p20261225_01.jpg",
+          "src": "photos_web/p20261225_01.webp",
           "video": "photos_web/p20261225_01.mp4"
         },
         {
-          "src": "photos_web/p20261225_02.jpg",
+          "src": "photos_web/p20261225_02.webp",
           "video": "photos_web/p20261225_02.mp4"
         }
       ],
@@ -580,603 +583,603 @@ window.CONTENT = {
   "daily": [
     {
       "text": "",
-      "photo": "photos_web/p20260524_01.jpg"
+      "photo": "photos_web/p20260524_01.webp"
     },
     {
       "text": "",
-      "photo": "photos_web/p20260605_01.jpg"
+      "photo": "photos_web/p20260605_01.webp"
     },
     {
       "text": "",
-      "photo": "photos_web/p20261007_01.jpg"
+      "photo": "photos_web/p20261007_01.webp"
     },
     {
       "text": "",
-      "photo": "photos_web/p20261007_02.jpg"
+      "photo": "photos_web/p20261007_02.webp"
     },
     {
       "text": "",
-      "photo": "photos_web/p20261007_03.jpg"
+      "photo": "photos_web/p20261007_03.webp"
     },
     {
       "text": "",
-      "photo": "photos_web/p20261025_01.jpg"
+      "photo": "photos_web/p20261025_01.webp"
     },
     {
       "text": "",
-      "photo": "photos_web/p20261206_01.jpg"
+      "photo": "photos_web/p20261206_01.webp"
     },
     {
       "text": "",
-      "photo": "photos_web/p20261213_01.jpg"
+      "photo": "photos_web/p20261213_01.webp"
     },
     {
       "text": "",
-      "photo": "photos_web/p20261216_01.jpg"
+      "photo": "photos_web/p20261216_01.webp"
     },
     {
       "text": "",
-      "photo": "photos_web/p20261227_02.jpg"
+      "photo": "photos_web/p20261227_02.webp"
     },
     {
       "text": "",
-      "photo": "photos_web/p20261227_03.jpg"
+      "photo": "photos_web/p20261227_03.webp"
     },
     {
       "text": "",
-      "photo": "photos_web/p20261227_04.jpg"
+      "photo": "photos_web/p20261227_04.webp"
     },
     {
       "text": "",
-      "photo": "photos_web/p20261227_05.jpg"
+      "photo": "photos_web/p20261227_05.webp"
     },
     {
       "text": "",
-      "photo": "photos_web/p20261227_06.jpg"
+      "photo": "photos_web/p20261227_06.webp"
     }
   ],
   "wall": [
     {
-      "src": "photos_web/p20260417_01.jpg",
+      "src": "photos_web/p20260417_01.webp",
       "video": "",
       "caption": "",
       "date": "2026.04.17",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260418_01.jpg",
+      "src": "photos_web/p20260418_01.webp",
       "video": "photos_web/p20260418_01.mp4",
       "caption": "",
       "date": "2026.04.18",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260418_02.jpg",
+      "src": "photos_web/p20260418_02.webp",
       "video": "",
       "caption": "",
       "date": "2026.04.18",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260418_03.jpg",
+      "src": "photos_web/p20260418_03.webp",
       "video": "",
       "caption": "",
       "date": "2026.04.18",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260418_04.jpg",
+      "src": "photos_web/p20260418_04.webp",
       "video": "",
       "caption": "",
       "date": "2026.04.18",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260513_01.jpg",
+      "src": "photos_web/p20260513_01.webp",
       "video": "",
       "caption": "",
       "date": "2026.05.13",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260513_02.jpg",
+      "src": "photos_web/p20260513_02.webp",
       "video": "",
       "caption": "",
       "date": "2026.05.13",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260513_03.jpg",
+      "src": "photos_web/p20260513_03.webp",
       "video": "",
       "caption": "",
       "date": "2026.05.13",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260517_01.jpg",
+      "src": "photos_web/p20260517_01.webp",
       "video": "",
       "caption": "",
       "date": "2026.05.17",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260517_02.jpg",
+      "src": "photos_web/p20260517_02.webp",
       "video": "",
       "caption": "",
       "date": "2026.05.17",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260517_03.jpg",
+      "src": "photos_web/p20260517_03.webp",
       "video": "photos_web/p20260517_03.mp4",
       "caption": "",
       "date": "2026.05.17",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260520_01.jpg",
+      "src": "photos_web/p20260520_01.webp",
       "video": "photos_web/p20260520_01.mp4",
       "caption": "",
       "date": "2026.05.20",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260520_02.jpg",
+      "src": "photos_web/p20260520_02.webp",
       "video": "photos_web/p20260520_02.mp4",
       "caption": "",
       "date": "2026.05.20",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260520_03.jpg",
+      "src": "photos_web/p20260520_03.webp",
       "video": "",
       "caption": "",
       "date": "2026.05.20",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260524_01.jpg",
+      "src": "photos_web/p20260524_01.webp",
       "video": "",
       "caption": "",
       "date": "2026.05.24",
       "tag": "幸福日常"
     },
     {
-      "src": "photos_web/p20260525_01.jpg",
+      "src": "photos_web/p20260525_01.webp",
       "video": "",
       "caption": "",
       "date": "2026.05.25",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20260525_02.jpg",
+      "src": "photos_web/p20260525_02.webp",
       "video": "",
       "caption": "",
       "date": "2026.05.25",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20260525_03.jpg",
+      "src": "photos_web/p20260525_03.webp",
       "video": "",
       "caption": "",
       "date": "2026.05.25",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20260605_01.jpg",
+      "src": "photos_web/p20260605_01.webp",
       "video": "",
       "caption": "",
       "date": "",
       "tag": "幸福日常"
     },
     {
-      "src": "photos_web/p20260612_01.jpg",
+      "src": "photos_web/p20260612_01.webp",
       "video": "",
       "caption": "",
       "date": "2026.06.12",
       "tag": "艺术细菌"
     },
     {
-      "src": "photos_web/p20260612_02.jpg",
+      "src": "photos_web/p20260612_02.webp",
       "video": "",
       "caption": "",
       "date": "2026.06.12",
       "tag": "艺术细菌"
     },
     {
-      "src": "photos_web/p20260613_01.jpg",
+      "src": "photos_web/p20260613_01.webp",
       "video": "",
       "caption": "",
       "date": "2026.06.13",
       "tag": "艺术细菌"
     },
     {
-      "src": "photos_web/p20260703_01.jpg",
+      "src": "photos_web/p20260703_01.webp",
       "video": "",
       "caption": "",
       "date": "2026.07.03",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260801_01.jpg",
+      "src": "photos_web/p20260801_01.webp",
       "video": "photos_web/p20260801_01.mp4",
       "caption": "",
       "date": "2026.08.01",
       "tag": "艺术细菌"
     },
     {
-      "src": "photos_web/p20260801_02.jpg",
+      "src": "photos_web/p20260801_02.webp",
       "video": "photos_web/p20260801_02.mp4",
       "caption": "",
       "date": "2026.08.01",
       "tag": "艺术细菌"
     },
     {
-      "src": "photos_web/p20260801_03.jpg",
+      "src": "photos_web/p20260801_03.webp",
       "video": "photos_web/p20260801_03.mp4",
       "caption": "",
       "date": "2026.08.01",
       "tag": "艺术细菌"
     },
     {
-      "src": "photos_web/p20260801_04.jpg",
+      "src": "photos_web/p20260801_04.webp",
       "video": "",
       "caption": "",
       "date": "2026.08.01",
       "tag": "艺术细菌"
     },
     {
-      "src": "photos_web/p20260814_01.jpg",
+      "src": "photos_web/p20260814_01.webp",
       "video": "photos_web/p20260814_01.mp4",
       "caption": "",
       "date": "2026.08.14",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20260814_02.jpg",
+      "src": "photos_web/p20260814_02.webp",
       "video": "photos_web/p20260814_02.mp4",
       "caption": "",
       "date": "2026.08.14",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20260814_03.jpg",
+      "src": "photos_web/p20260814_03.webp",
       "video": "photos_web/p20260814_03.mp4",
       "caption": "",
       "date": "2026.08.14",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20260814_04.jpg",
+      "src": "photos_web/p20260814_04.webp",
       "video": "photos_web/p20260814_04.mp4",
       "caption": "",
       "date": "2026.08.14",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20260815_01.jpg",
+      "src": "photos_web/p20260815_01.webp",
       "video": "photos_web/p20260815_01.mp4",
       "caption": "",
       "date": "2026.08.15",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260815_02.jpg",
+      "src": "photos_web/p20260815_02.webp",
       "video": "",
       "caption": "",
       "date": "2026.08.15",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260815_03.jpg",
+      "src": "photos_web/p20260815_03.webp",
       "video": "",
       "caption": "",
       "date": "2026.08.15",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260821_01.jpg",
+      "src": "photos_web/p20260821_01.webp",
       "video": "",
       "caption": "",
       "date": "2026.08.21",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260821_02.jpg",
+      "src": "photos_web/p20260821_02.webp",
       "video": "",
       "caption": "",
       "date": "2026.08.21",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260913_01.jpg",
+      "src": "photos_web/p20260913_01.webp",
       "video": "photos_web/p20260913_01.mp4",
       "caption": "",
       "date": "2026.09.13",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20260913_02.jpg",
+      "src": "photos_web/p20260913_02.webp",
       "video": "photos_web/p20260913_02.mp4",
       "caption": "",
       "date": "2026.09.13",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20260913_03.jpg",
+      "src": "photos_web/p20260913_03.webp",
       "video": "",
       "caption": "",
       "date": "2026.09.13",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20260919_01.jpg",
+      "src": "photos_web/p20260919_01.webp",
       "video": "photos_web/p20260919_01.mp4",
       "caption": "",
       "date": "2026.09.19",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20261001_01.jpg",
+      "src": "photos_web/p20261001_01.webp",
       "video": "photos_web/p20261001_01.mp4",
       "caption": "",
       "date": "2026.10.01",
       "tag": "艺术细菌"
     },
     {
-      "src": "photos_web/p20261001_02.jpg",
+      "src": "photos_web/p20261001_02.webp",
       "video": "photos_web/p20261001_02.mp4",
       "caption": "",
       "date": "2026.10.01",
       "tag": "艺术细菌"
     },
     {
-      "src": "photos_web/p20261001_03.jpg",
+      "src": "photos_web/p20261001_03.webp",
       "video": "",
       "caption": "",
       "date": "2026.10.01",
       "tag": "艺术细菌"
     },
     {
-      "src": "photos_web/p20261001_04.jpg",
+      "src": "photos_web/p20261001_04.webp",
       "video": "",
       "caption": "",
       "date": "2026.10.01",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20261001_05.jpg",
+      "src": "photos_web/p20261001_05.webp",
       "video": "",
       "caption": "",
       "date": "2026.10.01",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20261001_06.jpg",
+      "src": "photos_web/p20261001_06.webp",
       "video": "",
       "caption": "",
       "date": "2026.10.01",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20261001_07.jpg",
+      "src": "photos_web/p20261001_07.webp",
       "video": "",
       "caption": "",
       "date": "2026.10.01",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20261007_01.jpg",
+      "src": "photos_web/p20261007_01.webp",
       "video": "",
       "caption": "",
       "date": "",
       "tag": "幸福日常"
     },
     {
-      "src": "photos_web/p20261007_02.jpg",
+      "src": "photos_web/p20261007_02.webp",
       "video": "",
       "caption": "",
       "date": "",
       "tag": "幸福日常"
     },
     {
-      "src": "photos_web/p20261007_03.jpg",
+      "src": "photos_web/p20261007_03.webp",
       "video": "",
       "caption": "",
       "date": "",
       "tag": "幸福日常"
     },
     {
-      "src": "photos_web/p20261011_01.jpg",
+      "src": "photos_web/p20261011_01.webp",
       "video": "",
       "caption": "",
       "date": "2026.10.11",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20261011_02.jpg",
+      "src": "photos_web/p20261011_02.webp",
       "video": "",
       "caption": "",
       "date": "2026.10.11",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20261011_03.jpg",
+      "src": "photos_web/p20261011_03.webp",
       "video": "",
       "caption": "",
       "date": "2026.10.11",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20261024_01.jpg",
+      "src": "photos_web/p20261024_01.webp",
       "video": "",
       "caption": "",
       "date": "2026.10.24",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20261024_02.jpg",
+      "src": "photos_web/p20261024_02.webp",
       "video": "",
       "caption": "",
       "date": "2026.10.24",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20261024_03.jpg",
+      "src": "photos_web/p20261024_03.webp",
       "video": "photos_web/p20261024_03.mp4",
       "caption": "",
       "date": "2026.10.24",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20261025_01.jpg",
+      "src": "photos_web/p20261025_01.webp",
       "video": "",
       "caption": "",
       "date": "2026.10.25",
       "tag": "幸福日常"
     },
     {
-      "src": "photos_web/p20261114_01.jpg",
+      "src": "photos_web/p20261114_01.webp",
       "video": "photos_web/p20261114_01.mp4",
       "caption": "",
       "date": "2026.11.14",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20261114_02.jpg",
+      "src": "photos_web/p20261114_02.webp",
       "video": "",
       "caption": "",
       "date": "2026.11.14",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20261114_03.jpg",
+      "src": "photos_web/p20261114_03.webp",
       "video": "",
       "caption": "",
       "date": "2026.11.14",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20261114_04.jpg",
+      "src": "photos_web/p20261114_04.webp",
       "video": "",
       "caption": "",
       "date": "2026.11.14",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20261114_05.jpg",
+      "src": "photos_web/p20261114_05.webp",
       "video": "",
       "caption": "",
       "date": "2026.11.14",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20261114_06.jpg",
+      "src": "photos_web/p20261114_06.webp",
       "video": "",
       "caption": "",
       "date": "2026.11.14",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20261129_01.jpg",
+      "src": "photos_web/p20261129_01.webp",
       "video": "photos_web/p20261129_01.mp4",
       "caption": "",
       "date": "2026.11.29",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20261129_02.jpg",
+      "src": "photos_web/p20261129_02.webp",
       "video": "",
       "caption": "",
       "date": "2026.11.29",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20261206_01.jpg",
+      "src": "photos_web/p20261206_01.webp",
       "video": "",
       "caption": "",
       "date": "2026.12.06",
       "tag": "幸福日常"
     },
     {
-      "src": "photos_web/p20261213_01.jpg",
+      "src": "photos_web/p20261213_01.webp",
       "video": "",
       "caption": "",
       "date": "",
       "tag": "幸福日常"
     },
     {
-      "src": "photos_web/p20261216_01.jpg",
+      "src": "photos_web/p20261216_01.webp",
       "video": "",
       "caption": "",
       "date": "2026.12.16",
       "tag": "幸福日常"
     },
     {
-      "src": "photos_web/p20261220_01.jpg",
+      "src": "photos_web/p20261220_01.webp",
       "video": "",
       "caption": "",
       "date": "2026.12.20",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20261220_02.jpg",
+      "src": "photos_web/p20261220_02.webp",
       "video": "",
       "caption": "",
       "date": "2026.12.20",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20261220_03.jpg",
+      "src": "photos_web/p20261220_03.webp",
       "video": "",
       "caption": "",
       "date": "2026.12.20",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20261225_01.jpg",
+      "src": "photos_web/p20261225_01.webp",
       "video": "photos_web/p20261225_01.mp4",
       "caption": "",
       "date": "2026.12.26",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20261225_02.jpg",
+      "src": "photos_web/p20261225_02.webp",
       "video": "photos_web/p20261225_02.mp4",
       "caption": "",
       "date": "2026.12.25",
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20261227_02.jpg",
+      "src": "photos_web/p20261227_02.webp",
       "video": "",
       "caption": "",
       "date": "",
       "tag": "幸福日常"
     },
     {
-      "src": "photos_web/p20261227_03.jpg",
+      "src": "photos_web/p20261227_03.webp",
       "video": "",
       "caption": "",
       "date": "",
       "tag": "幸福日常"
     },
     {
-      "src": "photos_web/p20261227_04.jpg",
+      "src": "photos_web/p20261227_04.webp",
       "video": "",
       "caption": "",
       "date": "",
       "tag": "幸福日常"
     },
     {
-      "src": "photos_web/p20261227_05.jpg",
+      "src": "photos_web/p20261227_05.webp",
       "video": "",
       "caption": "",
       "date": "",
       "tag": "幸福日常"
     },
     {
-      "src": "photos_web/p20261227_06.jpg",
+      "src": "photos_web/p20261227_06.webp",
       "video": "",
       "caption": "",
       "date": "",
@@ -1185,13 +1188,13 @@ window.CONTENT = {
   ],
   "compare": {
     "first": {
-      "src": "photos_web/p20260517_01.jpg",
+      "src": "photos_web/p20260517_01.webp",
       "video": "",
       "caption": "花店",
       "date": "2026.05.17"
     },
     "latest": {
-      "src": "photos_web/p20261225_01.jpg",
+      "src": "photos_web/p20261225_01.webp",
       "video": "photos_web/p20261225_01.mp4",
       "caption": "海边",
       "date": "2026.12.26"
@@ -1200,7 +1203,7 @@ window.CONTENT = {
   },
   "letter": {
     "to": "雪雪",
-    "from": "睿",
+    "from": "睿睿",
     "seal": "2026",
     "tip": "轻点火漆，拆开这封信",
     "back": "把信放回信封",
@@ -1214,7 +1217,7 @@ window.CONTENT = {
       "虽然2027的第一天没能陪在你身边，但~~第二天大概是可以的~~（划掉），但我们还有之后的每一天😁想想还是很幸福呢。",
       "2027，继续牵着你的手，和你一起，去看更大的世界，去见更美好的未来🌈。"
     ],
-    "sign": "睿 · 2026.12.31",
+    "sign": "睿睿 · 2026.12.31",
     "ps": "（AI率0%哦）"
   },
   "wishes": [
@@ -1250,7 +1253,7 @@ window.CONTENT = {
         "date": "2026.08.16",
         "title": "急刹被追尾",
         "photos": [
-          "photos_web/p20261227_01.jpg"
+          "photos_web/p20261227_01.webp"
         ]
       },
       {
@@ -1258,14 +1261,14 @@ window.CONTENT = {
         "date": "2026.10.04",
         "title": "地库剐蹭",
         "photos": [
-          "photos_web/p20261004_01.jpg"
+          "photos_web/p20261004_01.webp"
         ]
       }
     ],
     "promise": {
       "title": "保 证 书",
-      "text": "本人 睿 郑重承诺：吃一堑长一智，认真开车，远离事故。",
-      "signer": "保证人：睿",
+      "text": "本人 睿睿 郑重承诺：吃一堑长一智，认真开车，远离事故。",
+      "signer": "保证人：睿睿",
       "supervisor": "雪雪"
     },
     "stamp": "绝不再犯",

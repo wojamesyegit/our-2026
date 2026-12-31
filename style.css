@@ -307,14 +307,18 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   width: 56px; height: 1px; margin: 20px auto;
   background: linear-gradient(90deg, transparent, var(--rose), transparent);
 }
-.cover-sub { font-size: 14px; letter-spacing: 2px; opacity: .9; }
+.cover-sub { font-size: 13px; letter-spacing: 3px; opacity: .78; }
 .cover-sub .ph, .cover-quote .ph, .cover-range .ph, .ending .ph {
   color: #FFD3CE; border-bottom-color: rgba(255, 211, 206, .7);
   background: rgba(255, 211, 206, .12);
 }
 .cover-quote {
-  font-family: var(--serif); font-style: italic; font-size: 14px;
-  margin-top: 22px; opacity: .82; padding: 0 8px;
+  /* 封面那句总结：中文没有真正的斜体，合成斜体会发虚，改成正常体 + 放大 + 拉开字距 */
+  font-family: var(--serif); font-style: normal;
+  font-size: 17px; line-height: 1.9; letter-spacing: 2px;
+  margin-top: 24px; padding: 0 10px;
+  color: #FFF3E8; opacity: .92;
+  text-wrap: balance;
 }
 .cover-btn {
   margin-top: 40px; padding: 13px 38px; border-radius: 999px;
@@ -1005,6 +1009,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
 /* ---------- 小屏适配 ---------- */
 @media (max-width: 340px) {
   .cover-title { font-size: 32px; }
+  .cover-quote { font-size: 15px; letter-spacing: 1.5px; }
   .ch-title { font-size: 23px; }
   .stats { gap: 6px; }
 }
