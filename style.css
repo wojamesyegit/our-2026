@@ -11,6 +11,7 @@
   --cocoa: #8A6A5A;
   --ink: #4A3B34;
   --gold: #D9B88F;
+  --gold-deep: #A07C52;   /* 浅底上的金色小字用这个，对比度够读得清 */
   --mist: #A8B8D0;
   --night: #1E2440;
   --night-2: #2C3358;
@@ -236,16 +237,18 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .chapter { padding: 64px 22px 8px; }
 
 .ch-head { text-align: center; margin-bottom: 30px; }
-.ch-no { font-size: 11px; letter-spacing: 4px; color: var(--gold); }
+.ch-no { font-size: 11.5px; letter-spacing: 4px; color: var(--gold-deep); }
 .ch-title {
   font-family: var(--serif); font-size: 26px; font-weight: 600;
   color: var(--ink); letter-spacing: 3px; margin-top: 8px;
 }
-.ch-sub { font-size: 12px; color: var(--gold); letter-spacing: 2px; margin-top: 6px; }
+.ch-sub { font-size: 12px; color: var(--gold-deep); letter-spacing: 2px; margin-top: 6px; }
 .ch-orn { color: var(--rose); font-size: 13px; margin: 10px 0 12px; }
 .ch-quote {
-  font-family: var(--serif); font-size: 14px; color: var(--cocoa);
-  font-style: italic; padding: 0 12px;
+  /* 章节引子：中文没有真斜体，合成斜体会发虚，改成正常体 */
+  font-family: var(--serif); font-size: 15px; line-height: 1.85;
+  color: var(--cocoa); letter-spacing: 1px; padding: 0 10px;
+  text-wrap: balance;
 }
 
 .sub-title {
@@ -334,7 +337,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   0%, 100% { box-shadow: 0 0 0 0 rgba(232, 160, 160, .35); }
   50% { box-shadow: 0 0 0 12px rgba(232, 160, 160, 0); }
 }
-.cover-range { margin-top: 22px; font-size: 12px; opacity: .6; letter-spacing: 1px; }
+.cover-range { margin-top: 22px; font-size: 12px; opacity: .7; letter-spacing: 1px; }
 .cover-hint {
   position: absolute; bottom: 22px; left: 0; right: 0; z-index: 2;
   font-size: 11px; opacity: .45; letter-spacing: 2px;
@@ -370,13 +373,20 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .counter .cnt-unit { font-size: 14px; color: var(--cocoa); }
 
-.stats { display: flex; gap: 10px; margin-bottom: 30px; }
+.stats { display: flex; gap: 10px; margin-bottom: 30px; align-items: stretch; }
 .stats div {
-  flex: 1; text-align: center; background: var(--paper); border-radius: 14px;
-  padding: 12px 6px; box-shadow: var(--shadow-sm);
+  flex: 1; min-width: 0; text-align: center; background: var(--paper); border-radius: 14px;
+  padding: 16px 8px 14px; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
 }
-.stats b { display: block; font-family: var(--serif); font-size: 20px; color: var(--rose-deep); }
-.stats span { font-size: 11px; color: var(--cocoa); }
+/* 数值：短数字大一点，文字型的（数不清 / 内存告急）自动收小，才不会把卡片撑破 */
+.stats b {
+  display: block; font-family: var(--serif); font-size: 24px; line-height: 1.25;
+  font-weight: 600; color: var(--rose-deep);
+}
+.stats b.long { font-size: 19px; }
+.stats b.xlong { font-size: 17px; }
+.stats span { font-size: 12px; letter-spacing: 1px; color: var(--cocoa); line-height: 1.4; }
 
 .timeline { position: relative; padding-left: 30px; }
 .timeline::before {
@@ -473,7 +483,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
 /* ---------- 4 照片墙 ---------- */
 .tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
 .tags button {
-  font-size: 12px; padding: 5px 14px; border-radius: 999px;
+  font-size: 12.5px; padding: 6px 14px; border-radius: 999px;
   background: var(--paper); color: var(--cocoa); border: 1px solid var(--line);
   transition: all .25s;
 }
@@ -494,7 +504,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
   font-family: var(--hand); font-size: 12.5px; color: var(--cocoa);
   margin-top: 7px; line-height: 1.5; text-align: center;
 }
-.polaroid .cap small { display: block; font-family: var(--sans); font-size: 10px; color: var(--gold); margin-top: 2px; }
+.polaroid .cap small { display: block; font-family: var(--sans); font-size: 10.5px; color: var(--gold-deep); margin-top: 2px; }
 .polaroid.hide { display: none; }
 
 .compare { display: flex; align-items: center; gap: 10px; }
@@ -563,7 +573,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
   transform: scale(1.5) rotate(-14deg); opacity: 0; animation: none;
 }
 .env-tip {
-  text-align: center; font-size: 12px; color: var(--gold);
+  text-align: center; font-size: 12px; color: var(--gold-deep);
   letter-spacing: 2px; margin-top: 18px; max-height: 40px; overflow: hidden;
   transition: opacity .5s, max-height .6s var(--ease), margin .6s var(--ease);
 }
@@ -619,7 +629,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
   text-decoration-thickness: 1.5px;
 }
 .letter-skip {
-  display: block; margin: 14px auto 0; font-size: 11px; color: var(--gold);
+  display: block; margin: 14px auto 0; font-size: 11.5px; color: var(--gold-deep);
   letter-spacing: 1px; padding: 4px 10px;
 }
 /* 把信放回信封 */
@@ -687,7 +697,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
 .wishes li.done { background: #FDF4F0; }
 .wishes li.done .box { background: var(--rose); border-color: var(--rose); color: #FFF; }
 .wishes li.done .txt { color: #B9A79C; text-decoration: line-through; }
-.wish-tip { text-align: center; font-size: 11.5px; color: var(--gold); margin: 16px 0 4px; }
+.wish-tip { text-align: center; font-size: 12px; color: var(--gold-deep); margin: 16px 0 4px; }
 
 /* ---------- 愿望单弹层 ---------- */
 .wish-save {
@@ -713,7 +723,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
   position: absolute; right: 8px; top: 6px; font-size: 22px; line-height: 1;
   color: var(--cocoa); padding: 4px 8px;
 }
-.wc-tip { font-size: 11.5px; color: var(--gold); letter-spacing: 1px; margin-bottom: 10px; }
+.wc-tip { font-size: 12px; color: var(--gold-deep); letter-spacing: 1px; margin-bottom: 10px; }
 .wc-img {
   display: block; width: 100%; height: auto; border-radius: 10px;
   box-shadow: var(--shadow); background: var(--cream);
@@ -751,8 +761,10 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
 }
 .egg-star:active { transform: scale(1.3); }
 .ending-title {
-  font-family: var(--serif); font-size: 26px; font-weight: 600;
-  letter-spacing: 3px; margin-top: 10px;
+  /* 标题变长（更大的世界，更好的我们）：字号收一点保证一行放得下，放不下也让它在逗号处均衡换行 */
+  font-family: var(--serif); font-size: 24px; font-weight: 600;
+  letter-spacing: 2px; margin-top: 10px; line-height: 1.5;
+  text-wrap: balance;
 }
 .ending-sub { font-size: 14px; opacity: .8; margin-top: 12px; letter-spacing: 2px; }
 .egg-text {
@@ -766,7 +778,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
   border: 1px solid rgba(245, 235, 225, .35); font-size: 13px;
   letter-spacing: 2px; color: #F5EBE1; opacity: .75;
 }
-.ending-foot { margin-top: 34px; font-size: 11px; opacity: .45; letter-spacing: 1px; }
+.ending-foot { margin-top: 34px; font-size: 12px; opacity: .6; letter-spacing: 1px; }
 
 /* ---------- 照片大图 ---------- */
 .lightbox {
@@ -823,7 +835,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
 }
 
 /* ---------- 序章：文字版时间轴 ---------- */
-.tl-tip { text-align: center; font-size: 11.5px; color: var(--gold); margin-bottom: 14px; }
+.tl-tip { text-align: center; font-size: 12px; color: var(--gold-deep); margin-bottom: 14px; }
 .tl-mini { position: relative; padding-left: 26px; }
 .tl-mini::before {
   content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px;
@@ -841,7 +853,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
   background: var(--rose); box-shadow: 0 0 0 3px var(--cream);
 }
 .tl-row:active { background: #F7EFE8; }
-.tl-date { flex: 0 0 auto; min-width: 96px; font-size: 11.5px; color: var(--gold); letter-spacing: .5px; }
+.tl-date { flex: 0 0 auto; min-width: 96px; font-size: 12.5px; color: var(--gold-deep); letter-spacing: .5px; }
 .tl-title { font-family: var(--serif); font-size: 14.5px; color: var(--ink); }
 
 /* ---------- 事件卡片（每个时间点 + 该文件夹全部照片） ---------- */
@@ -852,7 +864,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
 }
 .ev-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .ev-date {
-  font-size: 11.5px; letter-spacing: 1px; color: #FFF; background: var(--rose);
+  font-size: 11.5px; letter-spacing: 1px; color: #FFF; background: var(--rose-deep);
   padding: 2px 10px; border-radius: 999px;
 }
 .ev-title { font-family: var(--serif); font-size: 19px; color: var(--ink); letter-spacing: 1px; }
@@ -866,12 +878,12 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
 }
 .ev-lyric .ev-note { color: var(--gold); font-size: 13px; }
 .ev-lyric .ev-song { font-size: 11.5px; color: var(--rose-deep); letter-spacing: 1px; }
-.ev-lyric .ev-words { font-style: italic; }
+.ev-lyric .ev-words { letter-spacing: 1px; }   /* 歌词：中文不用合成斜体，改用字距区分 */
 .ev-card.playing .ev-lyric { color: var(--rose-deep); }
 .ev-card.playing .ev-note { animation: twinkle 1.4s ease-in-out infinite; }
 .ev-card.need-tap .ev-lyric { cursor: pointer; }
 .ev-card.need-tap .ev-note::after {
-  content: "点一下播放"; margin-left: 6px; font-size: 11px; color: var(--gold);
+  content: "点一下播放"; margin-left: 6px; font-size: 11.5px; color: var(--gold-deep);
 }
 .ev-card.no-audio .ev-note { opacity: .35; }
 
@@ -928,10 +940,10 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
 .ev-photos.n3 > * { flex: 0 0 72%; scroll-snap-align: center; }
 .ev-card.big { background: linear-gradient(160deg, #FFF9F4, #FFF3EC); border: 1px solid var(--line); }
 .ev-card.big .ev-title { color: var(--rose-deep); font-size: 21px; }
-.ev-card.big .ev-date { background: var(--gold); }
+.ev-card.big .ev-date { background: var(--gold-deep); }
 .ev-card.big::after {
   content: "✦ 难忘"; display: block; margin-top: 10px;
-  font-size: 11px; color: var(--gold); letter-spacing: 2px;
+  font-size: 11px; color: var(--gold-deep); letter-spacing: 2px;
 }
 
 /* ---------- 隐藏彩蛋：事故档案 ---------- */
@@ -948,7 +960,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
     rgba(138, 106, 90, .07) 27px, rgba(138, 106, 90, .07) 28px);
 }
 .acc-close { position: absolute; top: 10px; right: 12px; font-size: 26px; color: var(--cocoa); padding: 8px; }
-.acc-no { font-size: 11px; letter-spacing: 3px; color: var(--cocoa); opacity: .7; }
+.acc-no { font-size: 11.5px; letter-spacing: 3px; color: var(--cocoa); opacity: .75; }
 .acc-title { font-family: var(--serif); font-size: 24px; color: #5A3E33; letter-spacing: 3px; margin-top: 4px; }
 .acc-sub { font-size: 13px; color: var(--cocoa); margin: 6px 0 18px; }
 .acc-case {
@@ -957,7 +969,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
 }
 .acc-case-head {
   display: flex; justify-content: space-between;
-  font-size: 11px; color: var(--cocoa); letter-spacing: 1px;
+  font-size: 11.5px; color: var(--cocoa); letter-spacing: 1px;
 }
 .acc-case-no { font-family: var(--serif); }
 .acc-case-title { font-family: var(--serif); font-size: 17px; color: #5A3E33; margin: 6px 0 10px; }
@@ -995,6 +1007,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
 }
 .acc-stamp-btn.done { background: transparent; color: #D0453B; box-shadow: none; }
 .acc-closing { text-align: center; font-size: 13px; color: var(--cocoa); margin-top: 14px; }
+.acc-closing[hidden] { display: none; }
 .acc-toast {
   position: absolute; left: 50%; bottom: 64px; z-index: 5;
   transform: translate(-50%, 10px); white-space: nowrap;
@@ -1003,7 +1016,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
   opacity: 0; pointer-events: none; transition: all .3s;
 }
 .acc-toast.show { opacity: 1; transform: translate(-50%, 0); }
-.ending-hint { font-size: 11px; opacity: .4; margin-top: 26px; letter-spacing: 1px; }
+.ending-hint { font-size: 11.5px; opacity: .5; margin-top: 26px; letter-spacing: 1px; }
 .ending-foot { cursor: pointer; -webkit-user-select: none; user-select: none; }
 
 /* ---------- 小屏适配 ---------- */

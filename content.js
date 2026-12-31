@@ -1236,7 +1236,7 @@ window.CONTENT = {
     "placeholderMore": "再写一条…"
   },
   "ending": {
-    "title": "2027，接着一起走",
+    "title": "2027，更大的世界，更好的我们",
     "sub": "新年快乐，雪雪",
     "egg": "你是我最亮的星"
   },
@@ -1273,7 +1273,6 @@ window.CONTENT = {
     },
     "stamp": "绝不再犯",
     "stampButton": "盖章存档",
-    "stampDone": "已存档 · 绝不再犯（大概）",
-    "closing": "结论：事故 2 起，经验 +2，钱包 −2。"
+    "stampDone": "已存档 · 绝不再犯（大概）"
   }
 };

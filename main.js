@@ -153,10 +153,17 @@
 
     var st = C.stats;
     if (st && (st.trips || st.meals || st.photos)) {
+      // 数值长短不一（8 / 数不清 / 内存告急）：字数多的自动挂 long / xlong，字号收一点
+      var stat = function (value, label) {
+        var v = String(value == null ? '' : value);
+        var cls = v.length >= 4 ? 'xlong' : (v.length >= 3 ? 'long' : '');
+        return '<div><b' + (cls ? ' class="' + cls + '"' : '') + '>' + ph(v) + '</b>' +
+          '<span>' + esc(label) + '</span></div>';
+      };
       $('stats').innerHTML =
-        '<div><b>' + ph(st.trips) + '</b><span>' + esc(st.tripsLabel || '次旅行') + '</span></div>' +
-        '<div><b>' + ph(st.meals) + '</b><span>' + esc(st.mealsLabel || '顿饭') + '</span></div>' +
-        '<div><b>' + ph(st.photos) + '</b><span>' + esc(st.photosLabel || '张照片') + '</span></div>';
+        stat(st.trips, st.tripsLabel || '次旅行') +
+        stat(st.meals, st.mealsLabel || '顿饭') +
+        stat(st.photos, st.photosLabel || '张照片');
     }
   }
 
@@ -386,13 +393,15 @@
 
   function polaroidHTML(item, label, rot) {
     var p = norm(item);
+    var cap = (item.caption || '').trim();
     return '<figure class="polaroid zoom" style="--r:' + rot + 'deg"' +
-      ' data-mi="' + reg(p.src, p.video, item.caption, item.date, label) + '"' +
+      // 照片墙不显示日期：卡片和点开的大图都不带（content.js 里的 date 字段留着，想恢复很容易）
+      ' data-mi="' + reg(p.src, p.video, cap, '', label) + '"' +
       ' data-tag="' + esc(item.tag || '') + '">' +
       imgHTML(p.src, label, '', '4 / 5') + liveBadge(p.video) +
-      '<figcaption class="cap">' + ph(item.caption) +
-      (item.date ? '<small>' + ph(item.date) + '</small>' : '') +
-      '</figcaption></figure>';
+      // 没有说明文字就不留空条，卡片只剩照片 + 白边
+      (cap ? '<figcaption class="cap">' + ph(cap) + '</figcaption>' : '') +
+      '</figure>';
   }
 
   function renderWall() {
@@ -1369,7 +1378,9 @@
       '<p class="acc-promise-sign">' + ph(P.signer) + '　监督人：' + ph(P.supervisor) + '</p>';
     $('accStamp').textContent = A.stamp || '';
     $('accStampBtn').textContent = A.stampButton || '';
-    $('accClosing').innerHTML = ph(A.closing || '');
+    // 结论那句是可选的：content.js 里不填 closing 就不显示（不留空白）
+    var closing = $('accClosing');
+    if (closing) { closing.innerHTML = ph(A.closing || ''); closing.hidden = !A.closing; }
   }
 
   function initAccident() {
