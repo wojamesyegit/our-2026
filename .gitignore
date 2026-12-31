@@ -23,3 +23,6 @@ photos_web_jpg_backup/
 
 # 部署包
 deploy/
+
+# 二维码测试临时文件
+.qrtest/

@@ -145,9 +145,9 @@ window.CONTENT = {
     },
     {
       "month": 8,
-      "date": "08.15",
+      "date": "08.19",
       "title": "七夕",
-      "target": "ev-0815"
+      "target": "ev-0819"
     },
     {
       "month": 8,
@@ -308,17 +308,17 @@ window.CONTENT = {
       "big": false
     },
     {
-      "id": "ev-0815",
-      "date": "2026.08.15",
+      "id": "ev-0819",
+      "date": "2026.08.19",
       "title": "七夕",
       "desc": "我想要陪在你的周围",
       "photos": [
         {
-          "src": "photos_web/p20260815_01.webp",
-          "video": "photos_web/p20260815_01.mp4"
+          "src": "photos_web/p20260819_01.webp",
+          "video": "photos_web/p20260819_01.mp4"
         },
-        "photos_web/p20260815_02.webp",
-        "photos_web/p20260815_03.webp"
+        "photos_web/p20260819_02.webp",
+        "photos_web/p20260819_03.webp"
       ],
       "big": false
     },
@@ -857,24 +857,24 @@ window.CONTENT = {
       "tag": "逃离北京"
     },
     {
-      "src": "photos_web/p20260815_01.webp",
-      "video": "photos_web/p20260815_01.mp4",
+      "src": "photos_web/p20260819_01.webp",
+      "video": "photos_web/p20260819_01.mp4",
       "caption": "",
-      "date": "2026.08.15",
+      "date": "2026.08.19",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260815_02.webp",
+      "src": "photos_web/p20260819_02.webp",
       "video": "",
       "caption": "",
-      "date": "2026.08.15",
+      "date": "2026.08.19",
       "tag": "一些特殊日子"
     },
     {
-      "src": "photos_web/p20260815_03.webp",
+      "src": "photos_web/p20260819_03.webp",
       "video": "",
       "caption": "",
-      "date": "2026.08.15",
+      "date": "2026.08.19",
       "tag": "一些特殊日子"
     },
     {
