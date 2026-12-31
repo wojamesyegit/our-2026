@@ -119,7 +119,7 @@ window.CONTENT = {
     {
       "month": 7,
       "date": "07.03",
-      "title": "我的毕业典礼",
+      "title": "毕业典礼",
       "target": "ev-0703"
     },
     {
@@ -218,7 +218,7 @@ window.CONTENT = {
       "id": "ev-0417",
       "date": "2026.04.17",
       "title": "第一次见面",
-      "desc": "一眼万年",
+      "desc": "真是个美好的春日",
       "photos": [
         "photos_web/p20260417_01.jpg"
       ],
@@ -297,7 +297,7 @@ window.CONTENT = {
     {
       "id": "ev-0703",
       "date": "2026.07.03",
-      "title": "我的毕业典礼",
+      "title": "毕业典礼",
       "desc": "你在身边，胸有成竹",
       "photos": [
         "photos_web/p20260703_01.jpg"
