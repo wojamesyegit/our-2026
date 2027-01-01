@@ -128,13 +128,7 @@ window.CONTENT = {
     {
       "month": 8,
       "date": "08.01",
-      "title": "TizzyT",
-      "target": "ev-0801a"
-    },
-    {
-      "month": 8,
-      "date": "08.01",
-      "title": "看美术展",
+      "title": "看美术展 · TizzyT",
       "target": "ev-0801b"
     },
     {
